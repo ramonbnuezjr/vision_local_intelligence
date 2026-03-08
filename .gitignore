@@ -1,0 +1,47 @@
+# Environment and secrets
+.env
+.env.local
+*.pem
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+
+# Build and install
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Data and snapshots (local only; do not commit)
+data/
+
+# IDE and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs and legacy
+*.log
+legacy/
+
+# Node (if any frontend tooling added later)
+node_modules/
+
+# Ultralytics (model weights downloaded on first run)
+*.pt
+runs/
+
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/

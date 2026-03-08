@@ -1,0 +1,41 @@
+---
+description: Test-first workflow and governance. Cursor must reference control docs and refuse work that violates this workflow.
+globs: ["**/*"]
+---
+
+# Workflow Rules
+
+## Test-First (TDD)
+
+- **TDD is the default mode** for feature and logic development
+- Tests must be written **BEFORE** implementation
+- Target **≥90% test coverage** for core logic
+- Allowed flow:
+  1. **Prototype (YOLO):** Quick spike or proof-of-concept
+  2. **Manual review:** Decide what to keep and what to harden
+  3. **TDD hardening:** Write tests first, then refactor/implement to pass
+
+## Governance
+
+- **Changelog** (`.cursor/changelog.md`) must be updated for meaningful changes
+- **Activity log** (`.cursor/activity_log.md`) must be updated after major sessions
+- **Roadmap** (`.cursor/roadmap.md`) alignment must be checked for new features; do not add scope that conflicts with or bypasses the roadmap without explicit agreement
+
+## Cursor Behavior
+
+Cursor must **always** reference:
+
+- `.cursor/instructions.md` — project context and how to behave in this repo
+- `.cursor/architecture.md` — high-level design and boundaries
+- `.cursor/roadmap.md` — planned scope and milestones
+- `.cursor/rules/*.mdc` — standards, security, and workflow
+
+Cursor must **refuse** work that:
+
+- Violates this workflow (e.g. implementation without tests for core logic where TDD applies)
+- Contradicts architecture or roadmap without documented exception
+- Bypasses or disables security or standards rules
+
+## Audit
+
+Cursor must enforce this workflow and reject or redirect requests that violate it.

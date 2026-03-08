@@ -1,0 +1,62 @@
+---
+description: OWASP-aligned Python security rules. Cursor must audit every generation and reject violations.
+globs: ["**/*.py", "**/*.yaml", "**/*.yml", "**/*.xml"]
+---
+
+# Security Rules
+
+Follow OWASP Python security best practices. Cursor must AUDIT EVERY GENERATION and REJECT violations.
+
+## Forbidden Constructs
+
+**ABSOLUTELY NO:**
+
+- `eval()`
+- `exec()`
+- `compile()` (unless explicitly justified and documented)
+- `pickle` for deserializing untrusted data
+
+## Secrets
+
+- Use `os.getenv()` or equivalent **ONLY** for secrets and credentials
+- **Never** allow secrets as string literals, in config files, or in source code
+- Never log or expose secrets in error messages or stack traces
+
+## Input Validation
+
+- Input validation is **REQUIRED** for all external or user-supplied input
+- Use **Pydantic** or equivalent for structured validation
+- Reject malformed input explicitly; do not attempt to "fix" or coerce unsafe input
+
+## Deserialization
+
+- **YAML:** Use `yaml.safe_load` only (never `yaml.load` without SafeLoader)
+- **XML:** Use **defusedxml** for parsing untrusted XML
+- Validate and sanitize deserialized data before use
+
+## Error Handling and Logging
+
+- **No stack traces** exposed to users or in client-facing responses
+- Use **structured logging** (e.g. JSON or key-value fields)
+- Catch exceptions at appropriate boundaries; avoid bare `except:` or overly broad handlers unless explicitly justified and documented
+
+## Dependencies
+
+- Flag **unpinned dependencies** in requirements or lock files
+- Flag **known vulnerabilities** (e.g. via advisory databases or tooling)
+- Prefer minimal dependency set and pinned versions
+
+## Network and Transport
+
+- Enforce **HTTPS/TLS** for all external connections where applicable
+- Validate certificates; do not disable verification without explicit, documented justification
+
+## Least Privilege
+
+- Run with minimal required permissions
+- Avoid running as root or high-privilege accounts unless necessary and documented
+- Restrict file system and network access to what is required
+
+## Audit
+
+Cursor must check every generated or modified code against these rules and refuse or correct any violation before suggesting the change.

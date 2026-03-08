@@ -1,0 +1,11 @@
+# Vision pipeline + dashboard (no Phi-3 required to run without SLM)
+opencv-python>=4.8.0,<5.0.0
+ultralytics>=8.0.0,<9.0.0
+fastapi>=0.104.0,<1.0.0
+uvicorn[standard]>=0.24.0,<1.0.0
+sqlalchemy>=2.0.0,<3.0.0
+pydantic>=2.0.0,<3.0.0
+pydantic-settings>=2.0.0,<3.0.0
+
+# Optional: Phi-3 via llama.cpp (install separately with Metal on Mac)
+# llama-cpp-python>=0.2.0,<0.3.0

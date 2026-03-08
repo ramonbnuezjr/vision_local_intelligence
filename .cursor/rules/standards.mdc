@@ -1,0 +1,49 @@
+---
+description: Python coding standards enforced at all times. Cursor must audit every generation for compliance.
+globs: ["**/*.py"]
+---
+
+# Python Coding Standards
+
+These standards are mandatory. Cursor must AUDIT EVERY GENERATION for compliance.
+
+## PEP 8 Compliance
+
+- **Naming:**
+  - `snake_case` for variables and functions
+  - `CapWords` for classes
+  - `UPPER_CASE` for constants
+- **Indentation:** 4 spaces (no tabs)
+- **Line length:** Maximum 79 characters
+- **Imports:** Ordered in three groups, separated by blank lines:
+  1. Standard library
+  2. Third-party
+  3. Local/application
+
+## Type Hints
+
+- Type hints are **REQUIRED** for all function signatures and public methods
+- Use `typing` module where needed (e.g. `Optional`, `List`, `Dict`)
+
+## Style
+
+- Prefer list/dict comprehensions over explicit loops when readable
+- Use `is None` and `is not None` for identity checks (never `== None`)
+
+## Docstrings
+
+Docstrings are **REQUIRED** for all public modules, classes, and functions:
+
+- One-line summary (imperative mood)
+- `Args:` section listing parameters
+- `Returns:` section describing return value
+- `Raises:` section when exceptions are documented
+
+## Tooling
+
+- **Black** formatting enforced
+- Code must pass **mypy** cleanly (no type errors)
+
+## Audit
+
+Cursor must verify every generated or modified Python code against this file and reject or correct non-compliant output.
